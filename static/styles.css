@@ -1,0 +1,156 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    padding: 3rem 2.5rem;
+    border-radius: 36px;
+    background: rgba(28, 28, 30, 0.98);
+    backdrop-filter: blur(60px);
+    -webkit-backdrop-filter: blur(60px);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.9),
+                0 0 1px rgba(255, 255, 255, 0.1) inset;
+    min-width: 320px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.icon-wrapper {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+    transition: all 0.3s ease;
+}
+
+#status {
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: rgba(255, 255, 255, 0.85);
+    transition: color 0.3s ease;
+}
+
+.muted {
+    color: #ff453a;
+}
+
+/* Vertical slider wrapper */
+.slider-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 360px;
+    margin: 2.5rem 0;
+    position: relative;
+}
+
+/* Track background */
+.track-bg {
+    position: absolute;
+    width: 120px;
+    height: 320px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    pointer-events: none;
+    box-shadow: 0 0 1px rgba(255, 255, 255, 0.1) inset,
+                0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Active track */
+.track-active {
+    position: absolute;
+    width: 120px;
+    background: linear-gradient(180deg, #0a84ff 0%, #0066dd 50%, #005fcc 100%);
+    border-radius: 24px;
+    bottom: 20px;
+    transition: height 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+}
+
+/* Slider input (invisible, used for interaction) */
+#slider {
+    -webkit-appearance: none;
+    appearance: none;
+    position: absolute;
+    writing-mode: bt-lr;
+    width: 320px;
+    height: 100px;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+    transform: rotate(270deg);
+    z-index: 10;
+}
+
+#slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+#slider::-moz-range-thumb {
+    width: 0;
+    height: 0;
+    opacity: 0;
+    cursor: pointer;
+    border: none;
+}
+
+.button-group {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+button {
+    padding: 0.85rem 1.75rem;
+    font-size: 1rem;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    background: rgba(255, 255, 255, 0.12);
+    font-weight: 600;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2),
+                0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: scale(0.97) translateY(0);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.token {
+    margin-top: 2rem;
+    font-size: 0.7rem;
+    opacity: 0.35;
+    font-family: "SF Mono", Monaco, monospace;
+}
+
+.token code {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+}

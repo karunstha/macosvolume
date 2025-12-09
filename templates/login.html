@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Mac Volume Remote</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+    <style>
+      .login-container {
+        max-width: 320px;
+        text-align: center;
+      }
+
+      .login-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.02em;
+      }
+
+      .login-subtitle {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 2.5rem;
+      }
+
+      .pin-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .pin-input {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1.25rem;
+        text-align: center;
+        border-radius: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+        font-weight: 600;
+        letter-spacing: 0.5em;
+        outline: none;
+        transition: all 0.2s ease;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      }
+
+      .pin-input:focus {
+        border-color: #0a84ff;
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.2);
+      }
+
+      .pin-input::placeholder {
+        letter-spacing: normal;
+        opacity: 0.5;
+      }
+
+      .login-button {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1rem;
+        border-radius: 16px;
+        border: none;
+        cursor: pointer;
+        color: white;
+        background: #0a84ff;
+        font-weight: 700;
+        transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        box-shadow: 0 4px 12px rgba(10, 132, 255, 0.4);
+      }
+
+      .login-button:hover {
+        background: #0066dd;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(10, 132, 255, 0.5);
+      }
+
+      .login-button:active {
+        transform: scale(0.98) translateY(0);
+        box-shadow: 0 2px 8px rgba(10, 132, 255, 0.4);
+      }
+
+      .error-message {
+        color: #ff453a;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-top: -0.5rem;
+        animation: shake 0.4s ease;
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-8px); }
+        75% { transform: translateX(8px); }
+      }
+
+      .lock-icon {
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+        filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container login-container">
+      <div class="lock-icon">🔒</div>
+      <h1 class="login-title">Volume Control</h1>
+      <p class="login-subtitle">Enter PIN to continue</p>
+
+      <form method="POST" class="pin-form">
+        <input
+          type="password"
+          name="pin"
+          class="pin-input"
+          placeholder="Enter PIN"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="10"
+          autocomplete="off"
+          autofocus
+          required
+        />
+        {% if error %}
+        <div class="error-message">{{ error }}</div>
+        {% endif %}
+        <button type="submit" class="login-button">Unlock</button>
+      </form>
+    </div>
+  </body>
+</html>

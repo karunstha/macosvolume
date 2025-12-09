@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Mac Volume Remote</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="icon-wrapper" id="icon">🔊</div>
+      <p id="status">Loading...</p>
+
+      <div class="slider-wrapper">
+        <div class="track-bg"></div>
+        <div class="track-active" id="trackActive"></div>
+        <input id="slider" type="range" min="0" max="100" value="50" />
+      </div>
+
+      <div class="button-group">
+        <button onclick="setMute(false)">🔊 Unmute</button>
+        <button onclick="setMute(true)">🔇 Mute</button>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <a href="/logout" style="color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; text-decoration: none; transition: color 0.2s;">
+          Logout
+        </a>
+      </div>
+
+      <div class="token">Token: <code>{{ auth_token or 'None' }}</code></div>
+    </div>
+
+    <script>
+      const token = "{{ auth_token or '' }}";
+    </script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
